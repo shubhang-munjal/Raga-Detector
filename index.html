@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raag Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Raag Detector</h1>
+    <p class="tagline">Sing or play into your mic and see which Hindustani raag it sounds like.</p>
+
+    <!-- 1. Press Start. 2. Play your Sa and press "This is my Sa". 3. Play the raag. -->
+    <div class="buttons">
+      <button id="start-button">Start</button>
+      <button id="sa-button">This is my Sa</button>
+      <button id="reset-button" class="plain">Reset</button>
+    </div>
+
+    <!-- The note you're playing right now -->
+    <div class="live">
+      <div id="note-text" class="note">–</div>
+      <div id="message-text" class="message">Press Start and allow the microphone.</div>
+    </div>
+
+    <!-- 12 bars: how often each swar was played -->
+    <h2>Notes heard</h2>
+    <div class="bars">
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>S</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>r</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>R</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>g</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>G</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>m</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>M</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>P</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>d</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>D</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>n</div>
+      <div class="column"><div class="bar-space"><div class="bar"></div></div>N</div>
+    </div>
+    <p class="hint">Small letter = komal. m = shuddh Ma, M = tivra Ma.</p>
+
+    <!-- The top 3 guesses go here -->
+    <h2>Best matches</h2>
+    <div id="results">
+      <p class="hint">Keep playing…</p>
+    </div>
+
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Find the pitch.</b> About 60 times a second, the app listens to a tiny slice of sound and works out its pitch.</li>
+      <li><b>Compare it to your Sa.</b> You play your Sa once. Every other note is measured from it, and a high Pa and a low Pa both count as Pa.</li>
+      <li><b>Count the notes.</b> Each note is matched to the nearest of the 12 swaras and counted. Glides between notes are skipped. That's what the bars show.</li>
+      <li><b>Find the closest raag.</b> Every raag has an "ideal" set of bars, built from its notes, vadi and samvadi. The app compares your bars to each one and shows the 3 closest.</li>
+    </ol>
+    <p class="hint">Limitation: some raags use exactly the same notes (like Marwa, Puriya and Sohni). They differ in how they move between notes, which counting can't see. The "Same notes as" line warns you when this happens.</p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
